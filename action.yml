@@ -1,0 +1,31 @@
+name: 'PR Review Bot'
+description: 'AI-powered PR review that posts inline comments with severity. Powered by Google Gemini.'
+author: 'Gauresh Dandge'
+branding:
+  icon: 'git-pull-request'
+  color: 'purple'
+
+inputs:
+  google-api-key:
+    description: 'Google Gemini API key (store as a repository secret).'
+    required: true
+  review-model:
+    description: 'Model used for deep review.'
+    required: false
+    default: 'gemini-2.5-flash'
+  triage-model:
+    description: 'Model used for file triage.'
+    required: false
+    default: 'gemini-2.5-flash'
+  max-findings:
+    description: 'Maximum findings to post per PR.'
+    required: false
+    default: '15'
+  github-token:
+    description: 'GitHub token used to fetch the PR and post comments.'
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

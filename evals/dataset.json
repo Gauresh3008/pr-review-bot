@@ -1,0 +1,19 @@
+{
+  "description": "Historical PRs with ground-truth findings. Add 20-50 entries to run a meaningful eval.",
+  "entries": [
+    {
+      "id": "example-001",
+      "repo": "octocat/hello-world",
+      "pr_number": 1,
+      "head_sha": "REPLACE_WITH_REAL_SHA",
+      "ground_truth": [
+        {
+          "file": "src/example.ts",
+          "line": 42,
+          "category": "null-handling",
+          "note": "Dereferences user without checking the authenticated flag."
+        }
+      ]
+    }
+  ]
+}
